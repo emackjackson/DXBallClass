@@ -6,6 +6,7 @@ TagManager:
   tags:
   - paddle
   - brick
+  - sideWall
   layers:
   - Default
   - TransparentFX
