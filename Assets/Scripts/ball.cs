@@ -5,10 +5,13 @@ public class ball : MonoBehaviour
     Rigidbody2D rb;
     public float speed;
     public Vector2 direction;
+    public int brickCount = 0;
+    public ScoreManager score;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         direction = Vector2.one.normalized; //(1,1)
+        score = GameObject.FindGameObjectWithTag("GameManager").GetComponent<ScoreManager>();
     }
     // Update is called once per frame
     void Update()
@@ -25,6 +28,9 @@ public class ball : MonoBehaviour
         {
             direction.y = -direction.y;
             Destroy(collison.gameObject);
+            brickCount++;
+            score.addScore(1); // 1 means score happened
+            Debug.Log("Brick Count: " + brickCount);
         }
         else if (collison.gameObject.CompareTag("sideWall"))
         {
@@ -36,6 +42,8 @@ public class ball : MonoBehaviour
         }
         else if (collison.gameObject.CompareTag("bottomWall"))
         {
+            gameObject.SetActive(false);
+            score.addScore(0); // 0 means game over
             Debug.Log("Game Over");
         }
     }
