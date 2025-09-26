@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro; // Use this if you’re using TextMeshPro
+using UnityEngine.SceneManagement;
+
 public class ScoreManager : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
@@ -14,6 +16,7 @@ public class ScoreManager : MonoBehaviour
             if (score == 1)
             { // for testing purpose
                 winText.text = "You Win!";
+                SceneManager.LoadScene("Level2");
             }
         }
         else if (input == 0)
